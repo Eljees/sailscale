@@ -16,10 +16,7 @@ Page {
     property bool busy: false
 
     function refreshStatus() {
-        statusProcess.start("/usr/bin/sailscale-ctl", [
-            "--socket", "/home/nemo/.local/share/sailscale/tailscaled.sock",
-            "status"
-        ])
+        statusProcess.start("/usr/bin/sailscale-ctl", ["status"])
     }
 
     function parseStatus(output) {
