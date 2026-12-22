@@ -53,8 +53,8 @@ int PeerModel::count() const
 
 void PeerModel::setPeers(const QVariantList &peers)
 {
-    beginResetModel();
-    m_peers.clear();
+    QList<Peer> updated;
+    updated.reserve(peers.size());
 
     for (const QVariant &peerVar : peers) {
         QVariantMap peerMap = peerVar.toMap();
@@ -64,9 +64,14 @@ void PeerModel::setPeers(const QVariantList &peers)
         peer.online = peerMap.value(QStringLiteral("online")).toBool();
         peer.isExitNode = peerMap.value(QStringLiteral("exitNode")).toBool() ||
                           peerMap.value(QStringLiteral("exitNodeOption")).toBool();
-        m_peers.append(peer);
+        updated.append(peer);
     }
 
+    if (updated == m_peers)
+        return;
+
+    beginResetModel();
+    m_peers.swap(updated);
     endResetModel();
     emit countChanged();
 }

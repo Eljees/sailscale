@@ -29,6 +29,8 @@ commands and parsing their JSON output.
   relevant screen. Key events also trigger a Sailfish notification.
 - Roaming and network changes re-establish the tunnel silently; the status shows
   "reconnecting" without user action.
+- If a status update returns the same peers in the same order with unchanged
+  details, the Home screen keeps the existing rows and any open peer menu.
 
 ## Communication
 

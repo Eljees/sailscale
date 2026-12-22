@@ -43,6 +43,12 @@ private:
         QStringList ips;
         bool online;
         bool isExitNode;
+
+        bool operator==(const Peer &other) const
+        {
+            return name == other.name && ips == other.ips &&
+                   online == other.online && isExitNode == other.isExitNode;
+        }
     };
 
     QList<Peer> m_peers;
